@@ -132,7 +132,12 @@ public class Main implements ModInitializer {
 				Developing.forget(display);
 			}
 		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Developing.forget());
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			// Singleplayer opens the next world in this JVM; the last one's entities are not in it.
+			FRAMES.clear();
+			DEVELOPING.clear();
+			Developing.forget();
+		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % CHECK_EVERY_TICKS != 0) return;
 			for (ItemFrame frame : new ArrayList<>(FRAMES)) {
