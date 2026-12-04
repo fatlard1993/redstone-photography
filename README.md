@@ -22,7 +22,7 @@ The camera won't take a picture while a screen is open over the world; close it 
 - **Power it with redstone** and it takes a picture through its lens, onto one of its film. It shoots once each time the signal comes on. With no film it clicks and takes nothing.
 - **Break it** and it drops as a camera, with its film still inside.
 
-A placed camera's picture is drawn by a player's game, since the server can't draw the world itself. The nearest player who has the camera's area loaded draws it, out of sight, so they see nothing of it. If nobody is close enough, the camera clicks and takes nothing, and no film is used. That player needs Pandorical 15.22 or later. A picture from a placed camera is marked as taken by whoever set the camera down, and shows the world as that game draws it, so it includes any player standing in front of the lens.
+A placed camera's picture is drawn by a player's game, since the server can't draw the world itself. The nearest player who has the camera's area loaded draws it, out of sight, so they see nothing of it. If nobody is close enough, the camera clicks and takes nothing, and no film is used. That player needs a Pandorical recent enough to draw a view from somewhere other than where they stand. A picture from a placed camera is marked as taken by whoever set the camera down, and shows the world as that game draws it, so it includes any player standing in front of the lens.
 
 ## Developing
 
@@ -58,7 +58,7 @@ The safelights are the block tag `redstone-photography:safelights`: redstone lam
 
 Redstone Photography runs server-side, and Pandorical is required: the server will not load this mod without it. Pandorical syncs the items to connecting clients, and its client takes the pictures.
 
-Clients need Pandorical 15.15 or later to take pictures, and 15.22 or later to draw a placed camera's. Photographs on walls are maps in invisible item frames, which every client already knows how to draw.
+Clients need Pandorical to take pictures, and a recent enough one to draw a placed camera's; a client that cannot is told so, or simply passed over. Photographs on walls are maps in invisible item frames, which every client already knows how to draw.
 
 ## Development
 
