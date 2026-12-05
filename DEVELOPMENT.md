@@ -12,7 +12,7 @@ For what the mod is and how it plays, see [README.md](README.md).
 | `CameraBlock.java` | The camera set down: facing, firing on a rising redstone signal, film in and out by hand |
 | `CameraBlockEntity.java` | A placed camera's roll and owner; asks the nearest capable client to draw from the lens; drops as a camera |
 | `Film.java` | Exposed film as an item: the picture's id and who took it |
-| `Photos.java` | The picture files in the world folder, and printing one onto maps: scaled, then dithered into map colours |
+| `Photos.java` | The picture files in the world folder and the `Shot` beside each, and printing one onto maps: scaled, then dithered into map colours |
 | `Darkroom.java` | Whether a cauldron stands in a darkroom: no sky light, and only safelights reaching it |
 | `Developing.java` | Film floating in a cauldron as it develops, checked every second, and the photograph it becomes |
 | `Prints.java` | Photographs as items and on walls: hanging, fitting, taking down |
@@ -22,7 +22,7 @@ For what the mod is and how it plays, see [README.md](README.md).
 
 ## Taking a picture
 
-The camera asks for a 512 square through `PandoricalApi.capture()`, and the shooter's client takes it: it hides the HUD as F1 does, waits for a frame drawn without it, reads that frame back as F2 does, crops the middle square and sends it as a PNG in slices. The film is spent only when the picture arrives, and onto the camera it was taken with, found by identity, so a declined or lost capture, or a camera put away in the meantime, costs nothing. The file is kept at `<world>/redstone-photography/<id>.png`, and the exposure in the camera carries the id until it is taken out as exposed film.
+The camera asks for a 512 square through `PandoricalApi.capture()`, and the shooter's client takes it: it hides the HUD as F1 does, waits for a frame drawn without it, reads that frame back as F2 does, crops the middle square and sends it as a PNG in slices. The film is spent only when the picture arrives, and onto the camera it was taken with, found by identity, so a declined or lost capture, or a camera put away in the meantime, costs nothing. The file is kept at `<world>/redstone-photography/<id>.png`, and the exposure in the camera carries the id until it is taken out as exposed film. Beside it, `<id>.json` is a `Photos.Shot`: dimension, block position and yaw (the shooter's, or a placed camera's own block and facing), who took it and when in epoch milliseconds. It sits beside the file rather than in the item so that `Photos.shots(server)` can list every photo without the items that carry it, which is what Web Map's photo layer reads; photos from before it was recorded have no `.json` and are not listed.
 
 The film in a camera is a `Roll` in the camera's custom data, or in a placed camera's block entity: a count of blank film and a list of exposures. Loading in the inventory is `overrideStackedOnOther` and `overrideOtherStackedOnMe`, as a bundle's; the client's stand-in item does not know them, so it predicts a plain swap and the server's correction follows.
 

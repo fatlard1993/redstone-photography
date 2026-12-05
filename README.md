@@ -43,7 +43,7 @@ Photographs are drawn on maps, so a print is the picture in the colours a map ca
 
 ## On the server
 
-Every picture taken is kept as a PNG, 512 pixels square, in the world folder under `redstone-photography/`, named by the picture's id. A film carries only that id until it is developed, so a picture can't be developed once its file has gone.
+Every picture taken is kept as a PNG, 512 pixels square, in the world folder under `redstone-photography/`, named by the picture's id. A film carries only that id until it is developed, so a picture can't be developed once its file has gone. Beside each PNG, a `.json` of the same name keeps where the picture was taken, which way the camera faced, who took it and when; [Web Map](https://github.com/fatlard1993/web-map) pins photos on its map from these.
 
 The picture comes from a player's own client, the photographer's or, for a placed camera, the nearest player's. A modified client can send any picture it likes as a photograph.
 
