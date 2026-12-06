@@ -4,6 +4,9 @@
 		"Develop it in a water cauldron, in a room lit only by redstone, and hang the print on a wall."
 	],
 	"versions": {
+		"1.1.12": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+		],
 		"1.1.11": [
 			"The prints and developing trays being watched are forgotten when the server stops, so the next world never checks the last one's."
 		],
