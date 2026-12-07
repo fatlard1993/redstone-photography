@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Photographer", "disguise": "minecraft:villager" },
     "name": "Redstone Photography",
     "icon": "redstone-photography:camera",
     "about": [
