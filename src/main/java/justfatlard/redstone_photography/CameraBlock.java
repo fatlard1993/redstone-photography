@@ -73,7 +73,7 @@ public class CameraBlock extends Block implements EntityBlock {
 		if (server.getBlockEntity(pos) instanceof CameraBlockEntity placed) {
 			placed.setUp(Roll.read(camera), player == null ? "" : player.getName().getString());
 		}
-		server.playSound(null, pos, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 0.9F);
+		state.getSounds(server).placeSound().ifPresent(sound -> server.playSound(null, pos, sound.value(), SoundSource.BLOCKS, 1.0F, 0.9F));
 		server.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
 		camera.consume(1, player);
 		return InteractionResult.SUCCESS_SERVER;
