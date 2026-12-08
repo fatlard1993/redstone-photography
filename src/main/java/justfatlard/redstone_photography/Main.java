@@ -4,7 +4,7 @@ import justfatlard.pandorical.api.BlockRegistration;
 import justfatlard.pandorical.api.ItemRegistration;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -13,16 +13,15 @@ import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.decoration.ItemFrame;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -99,15 +98,13 @@ public class Main implements ModInitializer {
 		Registry.register(BuiltInRegistries.ITEM, EXPOSED_FILM_ID, EXPOSED_FILM);
 		Registry.register(BuiltInRegistries.ITEM, PHOTOGRAPH_ID, PHOTOGRAPH);
 
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, ResourceKey.create(Registries.CREATIVE_MODE_TAB, CAMERA_ID),
-			FabricCreativeModeTab.builder()
-				.title(Component.translatable("itemGroup.redstone-photography.redstone-photography"))
-				.icon(() -> new ItemStack(CAMERA))
-				.displayItems((context, entries) -> {
-					entries.accept(new ItemStack(CAMERA));
-					entries.accept(new ItemStack(FILM));
-				})
-				.build());
+		// The camera and its film beside the spyglass, the other lens a player carries; the camera
+		// again among the redstone blocks after the observer, as a set-down camera is a block that
+		// shoots through its face on a signal.
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
+			output.insertAfter(Items.SPYGLASS, CAMERA, FILM));
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(output ->
+			output.insertAfter(Items.OBSERVER, CAMERA));
 
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			if (!(level instanceof ServerLevel server)) return InteractionResult.PASS;
