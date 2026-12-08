@@ -4,7 +4,6 @@
   "item.redstone-photography.film": "Film",
   "item.redstone-photography.exposed_film": "Exposed Film",
   "item.redstone-photography.photograph": "Photograph",
-  "itemGroup.redstone-photography.redstone-photography": "Redstone Photography",
   "redstone-photography.camera.needs_pandorical": "Taking pictures needs Pandorical 15.15 or later on your client.",
   "redstone-photography.camera.no_film": "No film in the camera: click film onto it in your inventory.",
   "redstone-photography.camera.jammed": "The shutter jammed: close any screen and try again.",
