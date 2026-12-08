@@ -22,7 +22,6 @@ import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -34,6 +33,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Set;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "redstone-photography";
 	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -47,7 +47,7 @@ public class Main implements ModInitializer {
 		.setId(ResourceKey.create(Registries.BLOCK, CAMERA_ID))
 		.mapColor(MapColor.COLOR_BLACK)
 		.strength(1.5F)
-		.sound(SoundType.COPPER)
+		.sound(BlockSoundSets.COPPER)
 		.noOcclusion());
 
 	public static final BlockEntityType<CameraBlockEntity> CAMERA_BLOCK_ENTITY =
