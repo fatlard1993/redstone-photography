@@ -4,6 +4,9 @@
 		"Develop it in a water cauldron, in a room lit only by redstone, and hang the print on a wall."
 	],
 	"versions": {
+		"1.1.15": [
+			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+		],
 		"1.1.14": [
 			"The camera and film are in the Tools and Utilities tab after the spyglass, and the camera in Redstone Blocks after the observer, in place of a tab of their own."
 		],
