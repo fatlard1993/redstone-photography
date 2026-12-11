@@ -10,7 +10,8 @@
 		"fabric-client-gametest": [
 			"justfatlard.redstone_photography.gametest.Darkroom",
 			"justfatlard.redstone_photography.gametest.PhotosOnMaps",
-			"justfatlard.redstone_photography.gametest.CreativeTabPlacing"
+			"justfatlard.redstone_photography.gametest.CreativeTabPlacing",
+			"justfatlard.redstone_photography.gametest.LibrarianTeaches"
 		]
 	},
 	"depends": {

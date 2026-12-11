@@ -91,6 +91,11 @@ public class Main implements ModInitializer {
 			.model(MOD_ID + ":item/photograph").maxStackSize(1));
 		PandoricalApi.content().registerModAssets(MOD_ID);
 		PhotoMarkers.register();
+		// Isolated in its own class and only reached from here: it refers to Village Quests types
+		// directly, so it must not load without that mod.
+		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("village-quests-justfatlard")) {
+			justfatlard.redstone_photography.integration.DarkroomLessons.register();
+		}
 
 		Registry.register(BuiltInRegistries.BLOCK, CAMERA_ID, CAMERA_BLOCK);
 		Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, CAMERA_ID, CAMERA_BLOCK_ENTITY);
