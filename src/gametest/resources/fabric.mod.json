@@ -9,6 +9,7 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.redstone_photography.gametest.Darkroom",
+			"justfatlard.redstone_photography.gametest.PhotosOnMaps",
 			"justfatlard.redstone_photography.gametest.CreativeTabPlacing"
 		]
 	},

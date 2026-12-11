@@ -75,6 +75,7 @@ public final class Photos {
 			Files.createDirectories(file.getParent());
 			Files.write(file, png);
 			Files.writeString(file.resolveSibling(shot.photo() + ".json"), GSON.toJson(shot));
+			PhotoMarkers.taken(shot);
 			return true;
 		} catch (IOException e) {
 			LOGGER.warn("Could not save photo {}", file, e);
