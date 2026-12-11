@@ -41,6 +41,10 @@ Right-click a wall with a photograph. A photograph is two blocks by two, centred
 
 Photographs are drawn on maps, so a print is the picture in the colours a map can show, dithered to keep the shading.
 
+## The librarian will teach you
+
+With [Village Quests](https://github.com/fatlard1993/village-quests) installed, a librarian takes apprentices, and the four lessons are the camera's: a camera with film clicked into it, the exposed film taken out of it, a photograph developed in a room lit only by redstone (the one nobody guesses), and a camera set down and fired by a button. The librarian looks at each and gives it back, and finishing gets you film.
+
 ## On the server
 
 Every picture taken is kept as a PNG, 512 pixels square, in the world folder under `redstone-photography/`, named by the picture's id. A film carries only that id until it is developed, so a picture can't be developed once its file has gone. Beside each PNG, a `.json` of the same name keeps where the picture was taken, which way the camera faced, who took it and when; [Web Map](https://github.com/fatlard1993/web-map) pins photos on its map from these, and [Map++](https://github.com/fatlard1993/map-plus-plus)'s minimap marks where each was taken with a small white square, one for all the photos taken from the same block. The places are read once when the world opens, off the server's tick, and each new photo is added as it is kept.

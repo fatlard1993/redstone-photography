@@ -17,6 +17,7 @@ For what the mod is and how it plays, see [README.md](README.md).
 | `Developing.java` | Film floating in a cauldron as it develops, checked every second, and the photograph it becomes |
 | `Prints.java` | Photographs as items and on walls: hanging, fitting, taking down |
 | `PhotographItem.java` | The photograph item, hung on the wall it is used against |
+| `integration/DarkroomLessons.java` | With Village Quests loaded, the librarian's four camera lessons through its `LessonApi`; the last checks for a placed camera near the player holding an exposure |
 | `mixin/ItemFrameAccessor.java` | Setting an item frame fixed, which vanilla only does from saved data |
 | `generate_textures.py` | Draws the item sprites and the mod icon |
 

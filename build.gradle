@@ -18,6 +18,7 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
 	implementation(project(':pandorical'))
+	implementation(project(':village-quests'))
 }
 
 // Fabric tests these predicates against the loader's *normalized* game version,
