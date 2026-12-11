@@ -90,6 +90,7 @@ public class Main implements ModInitializer {
 		PandoricalApi.content().registerItem(PHOTOGRAPH_ID.toString(), new ItemRegistration()
 			.model(MOD_ID + ":item/photograph").maxStackSize(1));
 		PandoricalApi.content().registerModAssets(MOD_ID);
+		PhotoMarkers.register();
 
 		Registry.register(BuiltInRegistries.BLOCK, CAMERA_ID, CAMERA_BLOCK);
 		Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, CAMERA_ID, CAMERA_BLOCK_ENTITY);
