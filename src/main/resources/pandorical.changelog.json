@@ -4,6 +4,10 @@
 		"Develop it in a water cauldron, in a room lit only by redstone, and hang the print on a wall."
 	],
 	"versions": {
+		"1.1.16": [
+			"The minimap marks where each photo was taken, one mark for all the photos taken from the same block.",
+			"With Village Quests, a librarian teaches the camera in four short lessons, among them the darkroom lit only by redstone."
+		],
 		"1.1.15": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
 		],
