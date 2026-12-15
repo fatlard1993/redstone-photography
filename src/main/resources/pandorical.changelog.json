@@ -10,7 +10,7 @@
 			"With Village Quests, a librarian teaches the camera in four short lessons, among them the darkroom lit only by redstone."
 		],
 		"1.1.15": [
-			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+			"Runs on Minecraft 26.4."
 		],
 		"1.1.14": [
 			"The camera and film are in the Tools and Utilities tab after the spyglass, and the camera in Redstone Blocks after the observer, in place of a tab of their own."
@@ -18,17 +18,11 @@
 		"1.1.13": [
 			"The demo's guide is Photographer as a villager, where npcd is installed."
 		],
-		"1.1.12": [
-			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
-		],
 		"1.1.11": [
 			"The prints and developing trays being watched are forgotten when the server stops, so the next world never checks the last one's."
 		],
 		"1.1.10": [
 			"Where each photo was taken, which way the camera faced, by whom and when are kept beside it, and can be listed for a map to pin."
-		],
-		"1.1.9": [
-			"Describes itself in one short line of what it adds."
 		],
 		"1.1.8": [
 			"A photograph's icon shows its own picture, for players on Pandorical 15.35.1 or newer."
@@ -42,9 +36,6 @@
 		],
 		"1.1.5": [
 			"A demo to play in PvP Dimensions' onboarding."
-		],
-		"1.1.4": [
-			"Drop changelog notes for changes nothing in the game shows."
 		],
 		"1.1.2": [
 			"With Crosshair Corsair, the camera shows a viewfinder crosshair."
