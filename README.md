@@ -1,12 +1,12 @@
 # Redstone Photography
 
-A server-side Fabric mod for taking photographs: craft a camera and film, take a picture of exactly what you see or set the camera down and let redstone take it, develop the film in a cauldron in a darkroom lit only by redstone, and hang the print on a wall.
+Take a picture of exactly what you see, or set the camera down and let redstone take it. Develop it in a cauldron in a room lit only by redstone, and hang the print on your wall.
 
 ![A photograph of a row of coloured wool hung on a stone brick wall, two blocks by two](screenshots/photograph-on-wall.png)
 
 ## Taking a picture
 
-1. **Craft a camera** from obsidian, copper, an amethyst lens, a button and redstone, and **film** from paper and ink. The recipes are below.
+1. **Craft a camera** from obsidian, copper, an amethyst shard, a button and redstone, and **film** from paper and ink. The recipes are below.
 2. **Load it.** In your inventory, click film onto the camera, as you would put things in a bundle: a left click loads all the film that fits, a right click loads one. A camera holds **16 film**, and exposed film takes up space in it until you take it out.
 3. **Right-click with the camera.** It takes a picture of what is on your screen, without your hotbar, hand or crosshair, as a square from the middle of the view. Each picture exposes one film in the camera. A creative player needs no film.
 4. **Take the exposed film out.** Right-click the camera in your inventory with nothing held, and the last exposure comes out as an **Exposed Film** marked with who took it.
@@ -22,7 +22,7 @@ The camera won't take a picture while a screen is open over the world; close it 
 - **Power it with redstone** and it takes a picture through its lens, onto one of its film. It shoots once each time the signal comes on. With no film it clicks and takes nothing.
 - **Break it** and it drops as a camera, with its film still inside.
 
-A placed camera's picture is drawn by a player's game, since the server can't draw the world itself. The nearest player who has the camera's area loaded draws it, out of sight, so they see nothing of it. If nobody is close enough, the camera clicks and takes nothing, and no film is used. That player needs a Pandorical recent enough to draw a view from somewhere other than where they stand. A picture from a placed camera is marked as taken by whoever set the camera down, and shows the world as that game draws it, so it includes any player standing in front of the lens.
+A placed camera's picture is drawn by a player's game, since the server can't draw the world itself. The nearest player who has the camera's area loaded draws it, out of sight, so they see nothing of it. If nobody is close enough, the camera clicks and takes nothing, and no film is used. A picture from a placed camera is marked as taken by whoever set the camera down, and shows the world as that game draws it, so it includes any player standing in front of the lens.
 
 ## Developing
 
@@ -45,7 +45,14 @@ Photographs are drawn on maps, so a print is the picture in the colours a map ca
 
 With [Village Quests](https://github.com/fatlard1993/village-quests) installed, a librarian takes apprentices, and the four lessons are the camera's: a camera with film clicked into it, the exposed film taken out of it, a photograph developed in a room lit only by redstone (the one nobody guesses), and a camera set down and fired by a button. The librarian looks at each and gives it back, and finishing gets you film.
 
-## On the server
+## Recipes
+
+- **Camera**: obsidian, a stone button and a copper ingot along the top; redstone, an amethyst shard and obsidian below.
+- **Film** (4): two paper and an ink sac.
+
+## For server owners
+
+### On the server
 
 Every picture taken is kept as a PNG, 512 pixels square, in the world folder under `redstone-photography/`, named by the picture's id. A film carries only that id until it is developed, so a picture can't be developed once its file has gone. Beside each PNG, a `.json` of the same name keeps where the picture was taken, which way the camera faced, who took it and when; [Web Map](https://github.com/fatlard1993/web-map) pins photos on its map from these, and [Map++](https://github.com/fatlard1993/map-plus-plus)'s minimap marks where each was taken with a small white square, one for all the photos taken from the same block. The places are read once when the world opens, off the server's tick, and each new photo is added as it is kept.
 
@@ -53,21 +60,16 @@ The picture comes from a player's own client, the photographer's or, for a place
 
 The safelights are the block tag `redstone-photography:safelights`: redstone lamps, redstone torches and redstone ore. A datapack can add to it.
 
-## Recipes
-
-- **Camera**: obsidian, a stone button and a copper ingot along the top; redstone, an amethyst shard and obsidian below.
-- **Film** (4): two paper and an ink sac.
-
-## Pandorical
+### Pandorical
 
 Redstone Photography runs server-side, and Pandorical is required: the server will not load this mod without it. Pandorical syncs the items to connecting clients, and its client takes the pictures.
 
 Clients need Pandorical to take pictures, and a recent enough one to draw a placed camera's; a client that cannot is told so, or simply passed over. Photographs on walls are maps in invisible item frames, which every client already knows how to draw.
 
-## Development
+### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).

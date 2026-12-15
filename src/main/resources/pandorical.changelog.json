@@ -3,6 +3,7 @@
 		"A camera and film: take a picture of exactly what you see.",
 		"Develop it in a water cauldron, in a room lit only by redstone, and hang the print on a wall."
 	],
+	"group": "Building",
 	"versions": {
 		"1.1.16": [
 			"The minimap marks where each photo was taken, one mark for all the photos taken from the same block.",
