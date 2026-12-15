@@ -8,7 +8,8 @@
 		"justfatlard"
 	],
 	"contact": {
-		"sources": "https://github.com/fatlard1993/redstone-photography"
+		"sources": "https://github.com/fatlard1993/redstone-photography",
+		"issues": "https://github.com/fatlard1993/redstone-photography/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/redstone-photography/icon.png",
