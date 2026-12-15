@@ -16,7 +16,7 @@
 			"The camera and film are in the Tools and Utilities tab after the spyglass, and the camera in Redstone Blocks after the observer, in place of a tab of their own."
 		],
 		"1.1.13": [
-			"The demo's guide is Photographer as a villager, where npcd is installed."
+			"Photographer, a villager, meets you in its demo."
 		],
 		"1.1.11": [
 			"The prints and developing trays being watched are forgotten when the server stops, so the next world never checks the last one's."
@@ -35,7 +35,7 @@
 			"A film still being worked out when its tray is unloaded or lost is let go, not held until the server stops."
 		],
 		"1.1.5": [
-			"A demo to play in PvP Dimensions' onboarding."
+			"A short demo to play, from Play demo on its page in the mod menu."
 		],
 		"1.1.2": [
 			"With Crosshair Corsair, the camera shows a viewfinder crosshair."
