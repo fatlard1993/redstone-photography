@@ -1,5 +1,7 @@
 # Redstone Photography
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/redstone-photography"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Take a picture of exactly what you see, or set the camera down and let redstone take it. Develop it in a cauldron in a room lit only by redstone, and hang the print on your wall.
 
 ![A photograph of a row of coloured wool hung on a stone brick wall, two blocks by two](screenshots/photograph-on-wall.png)
