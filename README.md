@@ -4,7 +4,7 @@
 
 Take a picture of exactly what you see, or set the camera down and let redstone take it. Develop it in a cauldron in a room lit only by redstone, and hang the print on your wall.
 
-![A photograph of a row of coloured wool hung on a stone brick wall, two blocks by two](screenshots/photograph-on-wall.png)
+![A photograph of a row of coloured wool hung on a stone brick wall, two blocks by two](screenshots/photograph-on-wall.jpg)
 
 ## Taking a picture
 
