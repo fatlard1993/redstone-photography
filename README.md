@@ -64,7 +64,7 @@ The safelights are the block tag `redstone-photography:safelights`: redstone lam
 
 ### Pandorical
 
-Redstone Photography runs server-side, and Pandorical is required: the server will not load this mod without it. Pandorical syncs the items to connecting clients, and its client takes the pictures.
+Redstone Photography runs server-side, and needs [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical): the server will not load this mod without them. Pandorical syncs the items to connecting clients, and its client takes the pictures.
 
 Clients need Pandorical to take pictures, and a recent enough one to draw a placed camera's; a client that cannot is told so, or simply passed over. Photographs on walls are maps in invisible item frames, which every client already knows how to draw.
 
