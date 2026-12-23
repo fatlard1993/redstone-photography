@@ -123,6 +123,7 @@ public class Main implements ModInitializer {
 		Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE,
 			Identifier.fromNamespaceAndPath(MOD_ID, "found_photograph"), FoundPhotographFunction.CODEC);
 		Finds.register();
+		CloseUps.register();
 
 		// The camera and its film beside the spyglass, the other lens a player carries; the camera
 		// again among the redstone blocks after the observer, as a set-down camera is a block that

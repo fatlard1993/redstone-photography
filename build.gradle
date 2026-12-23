@@ -100,3 +100,13 @@ fabricApi {
 
 // Pandorical's test kit, Pictures included.
 apply from: file("../pandorical/testsupport.gradle")
+
+// Better Companions, when it is built beside this one, loaded in the tests only and never compiled
+// against: it answers a click on any animal, which a camera in hand has to come before.
+def companionsProperties = file("../better-companions/gradle.properties")
+if (companionsProperties.exists()) {
+	def companions = new Properties()
+	companionsProperties.withInputStream { companions.load(it) }
+	def companionsJar = file("../better-companions/build/libs/${companions.getProperty("mod_id") ?: companions.getProperty("archives_base_name")}-${companions.getProperty("mod_version")}.jar")
+	if (companionsJar.exists()) dependencies { gametestRuntimeOnly files(companionsJar) }
+}
