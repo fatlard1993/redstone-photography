@@ -9,6 +9,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraft.world.level.storage.LevelResource;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -56,8 +57,15 @@ public final class Photos {
 	/**
 	 * Where a photo was taken and by whom: the camera's position and the way it faced, in degrees as
 	 * an entity's yaw, and when, in epoch milliseconds. Kept beside the picture as {@code <id>.json}.
+	 *
+	 * @param subjects ids of the subjects in it; null in a file from before they were recorded
 	 */
-	public record Shot(UUID photo, String dimension, int x, int y, int z, float yaw, String by, long taken) {}
+	public record Shot(UUID photo, String dimension, int x, int y, int z, float yaw, String by, long taken,
+			@Nullable List<String> subjects) {
+		public Shot(UUID photo, String dimension, int x, int y, int z, float yaw, String by, long taken) {
+			this(photo, dimension, x, y, z, yaw, by, taken, null);
+		}
+	}
 
 	private static final Gson GSON = new Gson();
 
@@ -145,11 +153,26 @@ public final class Photos {
 		return maps;
 	}
 
-	/**
-	 * The print in small, for the photograph's icon: averaged down from its maps and each cell
-	 * matched to the nearest map colour, inside a paper border. Null if a map is gone.
-	 */
+	/** @param cells indices into {@code palette}, row by row; index 0 is the paper */
+	record Picture(int[] palette, byte[] cells) {}
+
+	/** The print in small, for the photograph's icon. Null if a map is gone. */
 	static CompoundTag thumbnail(ServerLevel level, int[] maps) {
+		Picture picture = small(level, maps, THUMBNAIL_SIDE);
+		if (picture == null) return null;
+		CompoundTag tag = new CompoundTag();
+		tag.putInt("columns", THUMBNAIL_SIDE);
+		tag.putInt("rows", THUMBNAIL_SIDE);
+		tag.putIntArray("palette", picture.palette());
+		tag.putByteArray("cells", picture.cells());
+		return tag;
+	}
+
+	/**
+	 * The print {@code side} cells across: averaged down from its maps and each cell matched to the
+	 * nearest map colour, inside a paper border. Null if a map is gone.
+	 */
+	static @Nullable Picture small(ServerLevel level, int[] maps, int side) {
 		int[] print = new int[PRINT_SIDE * PRINT_SIDE];
 		for (int tile = 0; tile < maps.length; tile++) {
 			MapItemSavedData data = level.getMapData(new MapId(maps[tile]));
@@ -162,13 +185,13 @@ public final class Photos {
 			}
 		}
 
-		int inner = THUMBNAIL_SIDE - 2 * THUMBNAIL_BORDER;
+		int inner = side - 2 * THUMBNAIL_BORDER;
 		int[] small = scale(print, PRINT_SIDE, PRINT_SIDE, inner);
 		int[] palette = new int[PACKED_RGB.length + 1];
 		int[] slot = new int[PACKED_RGB.length];
 		palette[0] = PAPER;
 		int used = 1;
-		byte[] cells = new byte[THUMBNAIL_SIDE * THUMBNAIL_SIDE];
+		byte[] cells = new byte[side * side];
 		for (int y = 0; y < inner; y++) {
 			for (int x = 0; x < inner; x++) {
 				int rgb = small[x + y * inner];
@@ -177,16 +200,19 @@ public final class Photos {
 					slot[best] = used;
 					palette[used++] = 0xFF000000 | PACKED_RGB[best];
 				}
-				cells[THUMBNAIL_BORDER + x + (THUMBNAIL_BORDER + y) * THUMBNAIL_SIDE] = (byte) slot[best];
+				cells[THUMBNAIL_BORDER + x + (THUMBNAIL_BORDER + y) * side] = (byte) slot[best];
 			}
 		}
+		return new Picture(Arrays.copyOf(palette, used), cells);
+	}
 
-		CompoundTag tag = new CompoundTag();
-		tag.putInt("columns", THUMBNAIL_SIDE);
-		tag.putInt("rows", THUMBNAIL_SIDE);
-		tag.putIntArray("palette", Arrays.copyOf(palette, used));
-		tag.putByteArray("cells", cells);
-		return tag;
+	/** A picture of one colour, inside the same paper border. */
+	static Picture plain(int argb, int side) {
+		byte[] cells = new byte[side * side];
+		for (int y = THUMBNAIL_BORDER; y < side - THUMBNAIL_BORDER; y++) {
+			Arrays.fill(cells, y * side + THUMBNAIL_BORDER, (y + 1) * side - THUMBNAIL_BORDER, (byte) 1);
+		}
+		return new Picture(new int[] {PAPER, argb}, cells);
 	}
 
 	/** Each pixel the average of the pixels it covers. */

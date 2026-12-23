@@ -1,0 +1,16 @@
+{
+  "shows": {
+    "type": "creature",
+    "entity": "minecraft:axolotl"
+  },
+  "hint": "In the water of lush caves, under azalea trees.",
+  "ask": [
+    "There's a page here about a creature that lives in caves and smiles. Somebody's written 'surely not' beside it. I'd like to know who was right.",
+    "The well digger swore he saw something pink looking up at him, and we all laughed. He doesn't talk about it now. A picture might do him good."
+  ],
+  "thanks": [
+    "It is smiling. I'll have to rub out 'surely not'.",
+    "*quietly* He was telling the truth. I'll take him to see you. Or this. I'll show him this, if you'll lend it one day."
+  ],
+  "standing": 10
+}

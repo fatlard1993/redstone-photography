@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "redstone-photography:photo_album"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_film": {
+      "conditions": {
+        "items": [
+          {
+            "items": "redstone-photography:film"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_film"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "redstone-photography:photo_album"
+    ]
+  }
+}

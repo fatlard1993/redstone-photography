@@ -202,6 +202,32 @@ def photograph():
     return image
 
 
+def album():
+    """Vanilla's book bound in the camera's obsidian, a small print of a hill under the sky on its cover."""
+    book = vanilla("item/book.png")
+    leather = [c for c in shades("item/book.png") if c[0] > c[2]]
+    cover = shades(OBSIDIAN)
+    image = book.copy()
+    for y in range(16):
+        for x in range(16):
+            pixel = book.getpixel((x, y))
+            if pixel[3] and pixel[:3] in leather:
+                image.putpixel((x, y), cover[round(leather.index(pixel[:3]) / (len(leather) - 1) * (len(cover) - 1))] + (255,))
+    print_materials = {
+        "b": Material(PAPER, 0.7, 1.0, "block/white_wool.png"),
+        "s": Material("block/light_blue_concrete_powder.png", 0, 1, "block/light_blue_concrete_powder.png"),
+        "h": Material("block/moss_block.png", 0, 1, "block/moss_block.png"),
+    }
+    image.alpha_composite(sprite(["." * 16] * 3 + [
+        ".......bb.......",
+        ".....bbssbb.....",
+        "....bsssshhb....",
+        ".....bshhhbb....",
+        "......bbbb......",
+    ] + ["." * 16] * 8, print_materials))
+    return image
+
+
 def outlined(image, color):
     """The sprite with a one-pixel rim round it, so it stands off whatever it is laid on."""
     out = image.copy()
@@ -227,4 +253,5 @@ camera().save(f"{OUT}/textures/item/camera.png")
 film().save(f"{OUT}/textures/item/film.png")
 exposed_film().save(f"{OUT}/textures/item/exposed_film.png")
 photograph().save(f"{OUT}/textures/item/photograph.png")
+album().save(f"{OUT}/textures/item/photo_album.png")
 icon().save(f"{OUT}/icon.png")

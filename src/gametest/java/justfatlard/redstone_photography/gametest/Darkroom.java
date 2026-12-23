@@ -1,5 +1,6 @@
 package justfatlard.redstone_photography.gametest;
 
+import justfatlard.redstone_photography.Albums;
 import justfatlard.redstone_photography.CameraBlock;
 import justfatlard.redstone_photography.CameraBlockEntity;
 import justfatlard.redstone_photography.Developing;
@@ -15,6 +16,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -69,6 +71,10 @@ public final class Darkroom implements FabricClientGameTest {
 				server.runCommand("fill %d %d %d %d %d %d minecraft:%s_wool".formatted(x - 5 + i * 2, y, z - 10, x - 4 + i * 2, y + 4, z - 10, wool));
 			}
 
+			// And a fox in front of it, which both pictures are of.
+			Identifier fox = Identifier.parse("redstone-photography:fox");
+			server.runCommand("summon minecraft:fox %s %d %s {NoAI:1b,PersistenceRequired:1b}".formatted(x + 0.5, y, z - 5.5));
+
 			// Load: two film clicked onto the camera, as onto a bundle. Then shoot.
 			hold(server, connection, new ItemStack(Main.CAMERA));
 			server.runOnServer(s -> {
@@ -94,10 +100,18 @@ public final class Darkroom implements FabricClientGameTest {
 				ItemStack exposed = find(player, Main.EXPOSED_FILM);
 				if (exposed.isEmpty()) throw new AssertionError("no exposed film taken out of the camera");
 				if (!Roll.read(player.getInventory().getItem(0)).exposed().isEmpty()) throw new AssertionError("the exposure stayed in the camera too");
-				return justfatlard.redstone_photography.Film.read(exposed).photo();
+				var exposure = justfatlard.redstone_photography.Film.read(exposed);
+				if (!exposure.proof().shows(fox, player.getUUID())) throw new AssertionError("the film does not say it shows the player's fox: " + exposure);
+				var page = Albums.get(s).page(player.getUUID(), fox);
+				if (page == null || page.isFilled()) throw new AssertionError("with the fox on film its page is " + page);
+				if (Photos.shots(s).stream().noneMatch(shot -> shot.photo().equals(exposure.photo()) && shot.subjects().contains(fox.toString()))) {
+					throw new AssertionError("the picture's record does not name the fox");
+				}
+				return exposure.photo();
 			});
 			File file = server.computeOnServer(s -> Photos.file(s, photo).toFile());
 			BufferedImage kept = read(file);
+			keep(file, "fox-in-hand");
 			if (kept.getWidth() != 512 || kept.getHeight() != 512) throw new AssertionError("kept picture is " + kept.getWidth() + "x" + kept.getHeight());
 
 			// Set down: sneaking, used against the floor ahead, the lens facing the way the player
@@ -123,9 +137,14 @@ public final class Darkroom implements FabricClientGameTest {
 			UUID still = server.computeOnServer(s -> {
 				Roll roll = ((CameraBlockEntity) s.overworld().getBlockEntity(placed)).roll();
 				if (roll.blank() != 0 || roll.exposed().size() != 1) throw new AssertionError("after redstone the camera holds " + roll);
+				if (!roll.last().proof().shows(fox, connection.getServerPlayer().getUUID())) {
+					throw new AssertionError("the placed camera's picture is not its owner's fox: " + roll.last());
+				}
 				return roll.last().photo();
 			});
-			BufferedImage through = read(server.computeOnServer(s -> Photos.file(s, still).toFile()));
+			File throughLens = server.computeOnServer(s -> Photos.file(s, still).toFile());
+			BufferedImage through = read(throughLens);
+			keep(throughLens, "fox-through-lens");
 			// Above the middle: the lens is half a block off the floor, and the wool's foot is shaded
 			int middle = through.getRGB(256, 128);
 			int r = middle >> 16 & 0xFF, g = middle >> 8 & 0xFF, b = middle & 0xFF;
@@ -218,6 +237,10 @@ public final class Darkroom implements FabricClientGameTest {
 				|| !s.overworld().getEntitiesOfClass(ItemEntity.class, new AABB(cauldron).inflate(4),
 					item -> item.getItem().is(Main.PHOTOGRAPH)).isEmpty());
 			if (!printed) throw new AssertionError("no photograph came out of the cauldron");
+			server.runOnServer(s -> {
+				var page = Albums.get(s).page(connection.getServerPlayer().getUUID(), fox);
+				if (page == null || !page.isFilled() || !page.photo().equals(photo)) throw new AssertionError("developed, the fox's page is " + page);
+			});
 
 			// Fogged: film going in again, and the roof opened on it before it is done. The first
 			// print is picked up first, so that any print lying here afterwards is a new one.
@@ -279,6 +302,13 @@ public final class Darkroom implements FabricClientGameTest {
 			int frames = server.computeOnServer(s -> s.overworld().getEntitiesOfClass(Entity.class,
 				new AABB(x - 4, y - 1, z - 5, x + 4, y + 5, z - 2), Prints::isPrint).size());
 			if (frames != 4) throw new AssertionError("the photograph hung as " + frames + " frames, not 4");
+			server.runOnServer(s -> {
+				ServerPlayer player = connection.getServerPlayer();
+				Entity hung = s.overworld().getEntitiesOfClass(Entity.class, new AABB(x - 4, y - 1, z - 5, x + 4, y + 5, z - 2), Prints::isPrint).get(0);
+				var tile = ((net.minecraft.world.entity.decoration.ItemFrame) hung).getItem().get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+				String says = tile.copyTag().getCompoundOrEmpty(Main.MOD_ID).toString();
+				if (!says.contains(fox.toString()) || !says.contains(player.getUUID().toString())) throw new AssertionError("hung, the photograph forgot what it shows: " + says);
+			});
 
 			context.getInput().pressKey(options -> options.keyToggleGui);
 			look(server, x + 0.5, y, z + 2.5, x + 0.5, y + 1.6, z - 3.5);
@@ -315,6 +345,16 @@ public final class Darkroom implements FabricClientGameTest {
 	private static void clearOf(ServerPlayer player, Item item) {
 		for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
 			if (player.getInventory().getItem(slot).is(item)) player.getInventory().setItem(slot, ItemStack.EMPTY);
+		}
+	}
+
+	/** A copy beside the screenshots, to be looked at: the world goes with the test. */
+	private static void keep(File picture, String name) {
+		try {
+			java.nio.file.Path folder = java.nio.file.Files.createDirectories(java.nio.file.Path.of("screenshots"));
+			java.nio.file.Files.copy(picture.toPath(), folder.resolve(name + ".png"), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+		} catch (java.io.IOException e) {
+			throw new AssertionError("could not keep " + picture, e);
 		}
 	}
 

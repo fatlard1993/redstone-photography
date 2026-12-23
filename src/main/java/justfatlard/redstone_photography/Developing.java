@@ -177,7 +177,9 @@ public final class Developing {
 		int[] maps = Photos.print(level, colors);
 		LayeredCauldronBlock.lowerFillLevel(state, level, pos);
 		level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 1.0F);
-		pop(level, pos, Prints.photograph(level, new Prints.Print(exposure.photo(), exposure.by(), maps)));
+		Prints.Print print = new Prints.Print(exposure.photo(), exposure.by(), exposure.proof(), maps);
+		Albums.get(level.getServer()).developed(print);
+		pop(level, pos, Prints.photograph(level, print));
 	}
 
 	private static Film.Exposure exposureOn(Display.ItemDisplay tray) {

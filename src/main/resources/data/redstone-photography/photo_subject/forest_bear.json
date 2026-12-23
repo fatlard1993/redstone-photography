@@ -1,0 +1,19 @@
+{
+  "name": "Forest Bear",
+  "shows": {
+    "type": "creature",
+    "entity": [
+      "beets-bears-justfatlard:black_bear",
+      "beets-bears-justfatlard:brown_bear"
+    ]
+  },
+  "hint": "Black bears in the woods, brown bears in the pines. Honey or a beetroot in hand settles one.",
+  "ask": [
+    "Something's been at the hives, and everybody has a different idea of how big it was. I'd like one picture so they'll stop using their arms.",
+    "Every story I read the children has a bear in it, and not one of us has had a proper look at one. Take some honey with you. That's in the stories too."
+  ],
+  "thanks": [
+    "Smaller than they said. Bigger than I'd like. I'll put it up where they can all see it, if you'll lend it to me some evening.",
+    "*looks at it for a while* It has a kind face. I expect that's how it gets you."
+  ]
+}

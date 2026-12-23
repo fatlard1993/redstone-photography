@@ -1,0 +1,16 @@
+{
+  "shows": {
+    "type": "creature",
+    "entity": "minecraft:enderman"
+  },
+  "hint": "Anywhere dark, and thick in the End. Aim at its feet: it minds being looked in the eye.",
+  "ask": [
+    "Nobody can tell me what an enderman's face is like. Think about why that is. A camera isn't an eye, though. I don't think it is.",
+    "Something tall took a block of grass from behind the library and stood there holding it. I'd like a picture of one, for the shelf. Don't look at it any longer than you must."
+  ],
+  "thanks": [
+    "*turns it over, then back* It feels as if it's looking at me. You were quick, I hope.",
+    "So that's what stood there. It looks sorry, doesn't it. I hadn't expected sorry."
+  ],
+  "standing": 10
+}

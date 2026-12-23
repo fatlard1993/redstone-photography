@@ -1,0 +1,15 @@
+{
+  "shows": {
+    "type": "creature",
+    "entity": "minecraft:goat"
+  },
+  "hint": "High on the mountains, where the snow is.",
+  "ask": [
+    "They say there are goats up on the peaks that stand where nothing should be able to stand. I don't climb. You do.",
+    "My grandmother said a goat looked at her once from the top of a mountain and she never got over it. I'd like to see what she meant."
+  ],
+  "thanks": [
+    "*holds it at arm's length* No. No, I see what she meant.",
+    "It's standing on nothing. Look. There's nothing there. Well."
+  ]
+}

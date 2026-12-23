@@ -23,5 +23,20 @@
   "redstone-photography.photograph.named": "Photograph by %s",
   "redstone-photography.photograph.size": "%s × %s blocks",
   "redstone-photography.hang.walls_only": "Photographs hang on walls.",
-  "redstone-photography.hang.no_room": "Won't fit: a photograph needs a clear, flat wall %s × %s blocks."
+  "redstone-photography.hang.no_room": "Won't fit: a photograph needs a clear, flat wall %s × %s blocks.",
+  "item.redstone-photography.photo_album": "Photo Album",
+  "redstone-photography.album.title": "%s's Photo Album",
+  "redstone-photography.album.page": "%s of %s",
+  "redstone-photography.album.back": "Back",
+  "redstone-photography.album.empty": "No photograph yet",
+  "redstone-photography.album.on_film": "On film, waiting to be developed",
+  "redstone-photography.album.filled": "Photographed",
+  "redstone-photography.album.count": "%s of %s",
+  "redstone-photography.album.no_page": "Your album has no page for what is in this one.",
+  "redstone-photography.album.not_yours": "Your album only takes photographs known to be yours.",
+  "redstone-photography.shot.too_far": "%s: too small in the picture to count. Get closer, within %s blocks.",
+  "redstone-photography.shot.edge": "%s: not all in the picture, so it doesn't count. Turn towards it.",
+  "redstone-photography.shot.hidden": "%s: too much of it is hidden to count.",
+  "redstone-photography.shot.counted": "On film: %s",
+  "redstone-photography.film.shows": "Shows: %s"
 }

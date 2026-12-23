@@ -4,8 +4,10 @@ import justfatlard.pandorical.api.Capture;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -20,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Comparator;
 import java.util.List;
@@ -37,8 +40,13 @@ public class CameraBlockEntity extends BlockEntity {
 	/** From the block's centre to just past the lens, so the camera's own model is not in the picture. */
 	private static final double LENS = 0.55;
 
+	/** Close enough to have heard the shutter, in blocks. */
+	private static final int TELL_WITHIN = 32;
+
 	private Roll roll = Roll.EMPTY;
 	private String owner = "";
+	/** Null when nobody set it down, or it was set down before this was kept and its owner has not been on since. */
+	private @Nullable UUID ownerId;
 	private boolean shooting;
 
 	public CameraBlockEntity(BlockPos pos, BlockState state) {
@@ -49,9 +57,10 @@ public class CameraBlockEntity extends BlockEntity {
 		return roll;
 	}
 
-	void setUp(Roll roll, String owner) {
+	void setUp(Roll roll, @Nullable Player owner) {
 		this.roll = roll;
-		this.owner = owner;
+		this.owner = owner == null ? "" : owner.getName().getString();
+		this.ownerId = owner == null ? null : owner.getUUID();
 		setChanged();
 	}
 
@@ -102,8 +111,17 @@ public class CameraBlockEntity extends BlockEntity {
 		float xRot = facing == Direction.UP ? -90.0F : facing == Direction.DOWN ? 90.0F : 0.0F;
 		level.playSound(null, worldPosition, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.6F, 1.8F);
 		String by = owner.isEmpty() ? photographer.getName().getString() : owner;
+		Shutter.Seen seen = Shutter.placed(level, eye, yRot, xRot);
 		PandoricalApi.capture().request(photographer, CameraItem.SIDE, eye, yRot, xRot)
-			.thenAccept(capture -> developed(level, by, yRot, capture));
+			.thenAccept(capture -> developed(level, by, yRot, seen, capture));
+	}
+
+	private @Nullable UUID ownerId(ServerLevel level) {
+		if (ownerId == null && !owner.isEmpty() && level.getServer().getPlayerList().getPlayerByName(owner) instanceof ServerPlayer player) {
+			ownerId = player.getUUID();
+			setChanged();
+		}
+		return ownerId;
 	}
 
 	/** The nearest player whose client has this camera's chunk and can draw from a viewpoint. */
@@ -115,7 +133,7 @@ public class CameraBlockEntity extends BlockEntity {
 			.orElse(null);
 	}
 
-	private void developed(ServerLevel level, String by, float yRot, Optional<Capture> capture) {
+	private void developed(ServerLevel level, String by, float yRot, Shutter.Seen seen, Optional<Capture> capture) {
 		shooting = false;
 		// Broken while the picture was on its way: the film went with the camera, unspent
 		if (isRemoved()) return;
@@ -125,10 +143,19 @@ public class CameraBlockEntity extends BlockEntity {
 		}
 		UUID photo = UUID.randomUUID();
 		Photos.Shot shot = new Photos.Shot(photo, level.dimension().identifier().toString(),
-			worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), yRot, by, System.currentTimeMillis());
+			worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), yRot, by, System.currentTimeMillis(),
+			seen.subjects().stream().map(Identifier::toString).toList());
 		if (!Photos.save(level.getServer(), shot, capture.get().png())) return;
-		roll = roll.shoot(new Film.Exposure(photo, by));
+		UUID taker = ownerId(level);
+		Proof proof = new Proof(taker, seen.subjects());
+		roll = roll.shoot(new Film.Exposure(photo, by, proof));
+		Albums albums = Albums.get(level.getServer());
+		albums.taken(photo, proof);
 		setChanged();
+		ServerPlayer near = taker == null ? null : level.getServer().getPlayerList().getPlayer(taker);
+		if (near == null || near.level() != level || !near.blockPosition().closerThan(worldPosition, TELL_WITHIN)) return;
+		Component said = seen.describe(subject -> albums.wants(taker, subject));
+		if (said != null) tell(near, said);
 	}
 
 	// --- Kept ---
@@ -138,6 +165,7 @@ public class CameraBlockEntity extends BlockEntity {
 		super.saveAdditional(output);
 		output.store("roll", CompoundTag.CODEC, roll.toTag());
 		output.putString("owner", owner);
+		output.storeNullable("owner_id", UUIDUtil.CODEC, ownerId);
 	}
 
 	@Override
@@ -145,6 +173,7 @@ public class CameraBlockEntity extends BlockEntity {
 		super.loadAdditional(input);
 		roll = input.read("roll", CompoundTag.CODEC).map(Roll::fromTag).orElse(Roll.EMPTY);
 		owner = input.getStringOr("owner", "");
+		ownerId = input.read("owner_id", UUIDUtil.CODEC).orElse(null);
 	}
 
 	/** Broken, blown up or replaced, the camera comes back as an item with its film in it. */

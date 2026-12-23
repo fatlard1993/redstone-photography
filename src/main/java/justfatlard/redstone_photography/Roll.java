@@ -10,7 +10,6 @@ import net.minecraft.world.item.component.ItemLore;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 /**
  * The film loaded in a camera, in hand or placed: blank film waiting to be shot, and the exposures
@@ -60,10 +59,7 @@ public record Roll(int blank, List<Film.Exposure> exposed) {
 		tag.putInt("film", blank);
 		ListTag list = new ListTag();
 		for (Film.Exposure exposure : exposed) {
-			CompoundTag entry = new CompoundTag();
-			entry.putString("photo", exposure.photo().toString());
-			entry.putString("by", exposure.by());
-			list.add(entry);
+			list.add(exposure.toTag());
 		}
 		tag.put("exposed", list);
 		return tag;
@@ -72,8 +68,8 @@ public record Roll(int blank, List<Film.Exposure> exposed) {
 	public static Roll fromTag(CompoundTag tag) {
 		List<Film.Exposure> exposed = new ArrayList<>();
 		for (CompoundTag entry : tag.getListOrEmpty("exposed").compoundStream().toList()) {
-			UUID photo = Film.uuid(entry.getStringOr("photo", ""));
-			if (photo != null && exposed.size() < CAPACITY) exposed.add(new Film.Exposure(photo, entry.getStringOr("by", "")));
+			Film.Exposure exposure = Film.Exposure.fromTag(entry);
+			if (exposure != null && exposed.size() < CAPACITY) exposed.add(exposure);
 		}
 		int blank = Math.clamp(tag.getIntOr("film", 0), 0, CAPACITY - exposed.size());
 		return new Roll(blank, exposed);

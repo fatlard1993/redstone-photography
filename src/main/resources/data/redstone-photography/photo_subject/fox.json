@@ -1,0 +1,15 @@
+{
+  "shows": {
+    "type": "creature",
+    "entity": "minecraft:fox"
+  },
+  "hint": "Taiga and grove, mostly at night. It runs from anyone who walks up to it.",
+  "ask": [
+    "I've a book on foxes with the picture torn out. Somebody wanted it more than I did. Could you get me another? The picture, not the fox.",
+    "The children draw foxes with six legs. I've told them. They want to see one. If you're ever up in the pines, take your camera."
+  ],
+  "thanks": [
+    "*counts under their breath* Four legs. Thank you. That settles a long argument.",
+    "Look at its face. It knew you were there the whole time, didn't it."
+  ]
+}

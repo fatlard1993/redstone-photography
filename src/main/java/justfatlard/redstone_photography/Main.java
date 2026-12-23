@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -43,6 +44,8 @@ public class Main implements ModInitializer {
 	public static final Identifier EXPOSED_FILM_ID = Identifier.fromNamespaceAndPath(MOD_ID, "exposed_film");
 	public static final Identifier PHOTOGRAPH_ID = Identifier.fromNamespaceAndPath(MOD_ID, "photograph");
 
+	public static final Identifier ALBUM_ID = Identifier.fromNamespaceAndPath(MOD_ID, "photo_album");
+
 	public static final CameraBlock CAMERA_BLOCK = new CameraBlock(BlockBehaviour.Properties.of()
 		.setId(ResourceKey.create(Registries.BLOCK, CAMERA_ID))
 		.mapColor(MapColor.COLOR_BLACK)
@@ -69,6 +72,10 @@ public class Main implements ModInitializer {
 		.setId(ResourceKey.create(Registries.ITEM, PHOTOGRAPH_ID))
 		.stacksTo(1));
 
+	public static final Item ALBUM = new AlbumItem(new Item.Properties()
+		.setId(ResourceKey.create(Registries.ITEM, ALBUM_ID))
+		.stacksTo(1));
+
 	private static final Set<ItemFrame> FRAMES = Collections.newSetFromMap(new IdentityHashMap<>());
 	private static final Set<Display.ItemDisplay> DEVELOPING = Collections.newSetFromMap(new IdentityHashMap<>());
 	private static final int CHECK_EVERY_TICKS = 20;
@@ -89,8 +96,12 @@ public class Main implements ModInitializer {
 			.model(MOD_ID + ":item/exposed_film").maxStackSize(1));
 		PandoricalApi.content().registerItem(PHOTOGRAPH_ID.toString(), new ItemRegistration()
 			.model(MOD_ID + ":item/photograph").maxStackSize(1));
+		PandoricalApi.content().registerItem(ALBUM_ID.toString(), new ItemRegistration()
+			.model(MOD_ID + ":item/photo_album").maxStackSize(1));
 		PandoricalApi.content().registerModAssets(MOD_ID);
 		PhotoMarkers.register();
+		Subjects.register();
+		AlbumScreen.register();
 		// Isolated in its own class and only reached from here: it refers to Village Quests types
 		// directly, so it must not load without that mod.
 		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("village-quests-justfatlard")) {
@@ -103,12 +114,13 @@ public class Main implements ModInitializer {
 		Registry.register(BuiltInRegistries.ITEM, FILM_ID, FILM);
 		Registry.register(BuiltInRegistries.ITEM, EXPOSED_FILM_ID, EXPOSED_FILM);
 		Registry.register(BuiltInRegistries.ITEM, PHOTOGRAPH_ID, PHOTOGRAPH);
+		Registry.register(BuiltInRegistries.ITEM, ALBUM_ID, ALBUM);
 
 		// The camera and its film beside the spyglass, the other lens a player carries; the camera
 		// again among the redstone blocks after the observer, as a set-down camera is a block that
 		// shoots through its face on a signal.
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output ->
-			output.insertAfter(Items.SPYGLASS, CAMERA, FILM));
+			output.insertAfter(Items.SPYGLASS, CAMERA, FILM, ALBUM));
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.REDSTONE_BLOCKS).register(output ->
 			output.insertAfter(Items.OBSERVER, CAMERA));
 
@@ -140,7 +152,9 @@ public class Main implements ModInitializer {
 			FRAMES.clear();
 			DEVELOPING.clear();
 			Developing.forget();
+			AlbumScreen.forget();
 		});
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> AlbumScreen.forget(handler.player.getUUID()));
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % CHECK_EVERY_TICKS != 0) return;
 			for (ItemFrame frame : new ArrayList<>(FRAMES)) {

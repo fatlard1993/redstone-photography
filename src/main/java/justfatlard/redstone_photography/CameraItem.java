@@ -3,6 +3,7 @@ package justfatlard.redstone_photography;
 import justfatlard.pandorical.api.Capture;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -61,11 +62,12 @@ public class CameraItem extends Item {
 
 		player.getCooldowns().addCooldown(camera, COOLDOWN_TICKS);
 		level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.6F, 1.8F);
-		PandoricalApi.capture().request(shooter, SIDE).thenAccept(capture -> developed(shooter, camera, capture));
+		Shutter.Seen seen = Shutter.inHand(shooter.level(), shooter);
+		PandoricalApi.capture().request(shooter, SIDE).thenAccept(capture -> developed(shooter, camera, seen, capture));
 		return InteractionResult.SUCCESS_SERVER;
 	}
 
-	private static void developed(ServerPlayer shooter, ItemStack camera, Optional<Capture> capture) {
+	private static void developed(ServerPlayer shooter, ItemStack camera, Shutter.Seen seen, Optional<Capture> capture) {
 		if (shooter.isRemoved()) return;
 		if (capture.isEmpty()) {
 			tell(shooter, Component.translatableWithFallback("redstone-photography.camera.jammed",
@@ -85,19 +87,23 @@ public class CameraItem extends Item {
 		UUID photo = UUID.randomUUID();
 		Photos.Shot shot = new Photos.Shot(photo, shooter.level().dimension().identifier().toString(),
 			shooter.getBlockX(), shooter.getBlockY(), shooter.getBlockZ(), shooter.getYRot(),
-			shooter.getName().getString(), System.currentTimeMillis());
+			shooter.getName().getString(), System.currentTimeMillis(), seen.subjects().stream().map(Identifier::toString).toList());
 		if (!Photos.save(shooter.level().getServer(), shot, capture.get().png())) {
 			tell(shooter, Component.translatableWithFallback("redstone-photography.camera.not_saved",
 				"The picture could not be kept: the server could not save it."));
 			return;
 		}
-		Film.Exposure exposure = new Film.Exposure(photo, shooter.getName().getString());
+		Film.Exposure exposure = new Film.Exposure(photo, shooter.getName().getString(), new Proof(shooter.getUUID(), seen.subjects()));
 		if (roll.blank() > 0 || roll.room() > 0) {
 			roll.shoot(exposure).write(camera);
 		} else {
 			// A creative player's camera, full of exposures
 			shooter.getInventory().placeItemBackInInventory(Film.exposed(exposure), Prediction.SERVER_ONLY);
 		}
+		Albums albums = Albums.get(shooter.level().getServer());
+		albums.taken(photo, exposure.proof());
+		Component said = seen.describe(subject -> albums.wants(shooter.getUUID(), subject));
+		if (said != null) tell(shooter, said);
 	}
 
 	/** Still this very camera, not one like it: the picture goes onto the film it was taken with. */

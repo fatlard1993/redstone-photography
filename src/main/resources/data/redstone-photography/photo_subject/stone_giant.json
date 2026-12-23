@@ -1,0 +1,23 @@
+{
+  "name": "Stone Giant",
+  "shows": {
+    "type": "creature",
+    "entity": [
+      "stone-giants-justfatlard:mossy_giant",
+      "stone-giants-justfatlard:crag_giant",
+      "stone-giants-justfatlard:peak_giant",
+      "stone-giants-justfatlard:shore_giant",
+      "stone-giants-justfatlard:frost_giant"
+    ]
+  },
+  "hint": "Asleep in high country as an outcrop with one diamond or emerald showing. It has to be on its feet.",
+  "ask": [
+    "The shepherds say there's a hill that isn't there some mornings. I'd like a picture of it. While it's up, I mean. Anybody can take a picture of a hill.",
+    "It's in the old songs that the mountains get up. I'd always taken that for a figure of speech. Now a miner won't go back for his pickaxe."
+  ],
+  "thanks": [
+    "*sits down* It got up. The mountain got up.",
+    "Then the songs are just... directions. I'm going to have to read them all again."
+  ],
+  "standing": 25
+}

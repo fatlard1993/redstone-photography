@@ -1,0 +1,22 @@
+{
+  "name": "Dragon Hatchling",
+  "shows": {
+    "type": "creature",
+    "entity": [
+      "baby-ender-dragon-justfatlard:baby",
+      "baby-ender-dragon-justfatlard:young",
+      "baby-ender-dragon-justfatlard:adolescent",
+      "baby-ender-dragon-justfatlard:young_adult"
+    ]
+  },
+  "hint": "Out of a dragon egg warmed twenty minutes by lava. Somebody has to raise it.",
+  "ask": [
+    "If there was a dragon, there was an egg. Nobody ever writes down what happened to the egg. I think about that more than I should.",
+    "I've read how it ends for the dragon in every book I own. I'd like to see one at the beginning."
+  ],
+  "thanks": [
+    "*very quietly* It's only little.",
+    "Somebody's looking after it. You can tell. Good. I'm glad it was you who went."
+  ],
+  "standing": 50
+}

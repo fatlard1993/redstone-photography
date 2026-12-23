@@ -38,7 +38,11 @@ public final class Prints {
 	public static final String PRINT_TAG = "redstone-photography.photograph";
 
 	/** @param maps in reading order: the top row left to right, then the next */
-	public record Print(UUID photo, String by, int[] maps) {}
+	public record Print(UUID photo, String by, Proof proof, int[] maps) {
+		public Print(UUID photo, String by, int[] maps) {
+			this(photo, by, Proof.NONE, maps);
+		}
+	}
 
 	// --- As an item ---
 
@@ -49,8 +53,11 @@ public final class Prints {
 		if (thumbnail != null) CustomData.update(DataComponents.CUSTOM_DATA, stack, root -> root.put(Photos.THUMBNAIL_KEY, thumbnail));
 		stack.set(DataComponents.ITEM_NAME, Component.translatableWithFallback("redstone-photography.photograph.named",
 			"Photograph by %s", print.by()));
-		stack.set(DataComponents.LORE, new ItemLore(List.of(Film.grey(Component.translatableWithFallback(
-			"redstone-photography.photograph.size", "%s × %s blocks", Photos.TILES_ACROSS, Photos.TILES_ACROSS)))));
+		List<Component> lore = new ArrayList<>();
+		Film.shows(print.proof()).ifPresent(lore::add);
+		lore.add(Film.grey(Component.translatableWithFallback(
+			"redstone-photography.photograph.size", "%s × %s blocks", Photos.TILES_ACROSS, Photos.TILES_ACROSS)));
+		stack.set(DataComponents.LORE, new ItemLore(lore));
 		return stack;
 	}
 
@@ -63,13 +70,14 @@ public final class Prints {
 		UUID photo = Film.uuid(tag.getStringOr("photo", ""));
 		int[] maps = tag.getIntArray("maps").orElse(new int[0]);
 		if (photo == null || maps.length != Photos.TILES_ACROSS * Photos.TILES_ACROSS) return null;
-		return new Print(photo, tag.getStringOr("by", ""), maps);
+		return new Print(photo, tag.getStringOr("by", ""), Proof.read(tag), maps);
 	}
 
 	private static CompoundTag toTag(Print print) {
 		CompoundTag tag = new CompoundTag();
 		tag.putString("photo", print.photo().toString());
 		tag.putString("by", print.by());
+		print.proof().write(tag);
 		tag.putIntArray("maps", print.maps());
 		return tag;
 	}

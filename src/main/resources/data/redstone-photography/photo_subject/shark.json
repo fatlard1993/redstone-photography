@@ -1,0 +1,16 @@
+{
+  "shows": {
+    "type": "creature",
+    "entity": "cobble-jaws-justfatlard:shark"
+  },
+  "hint": "In warm seas. It leaves you alone if you leave it alone, and keep away from its pups.",
+  "ask": [
+    "The fishermen talk about a fin and then stop talking. I'd like to see what's under it. You needn't get close. Well. You need to get a bit close.",
+    "There's a tooth on my shelf as long as my thumb, and no page anywhere that says what it came out of."
+  ],
+  "thanks": [
+    "*fetches the tooth, holds it beside the picture* Yes. There it is. That one, there.",
+    "It looks as if it has somewhere to be. I thought it would look angrier."
+  ],
+  "standing": 10
+}

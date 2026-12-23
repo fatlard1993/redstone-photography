@@ -1,0 +1,16 @@
+{
+  "shows": {
+    "type": "creature",
+    "entity": "minecraft:strider"
+  },
+  "hint": "On the lava of the Nether, on its own two legs.",
+  "ask": [
+    "A trader told me there's an animal that walks on lava and shivers when it's cold. I gave him his money back for the rest of his stories, but I keep thinking about that one.",
+    "I've three books that go into the Nether and none of them come out with a picture. There's meant to be something down there that walks about on the lava."
+  ],
+  "thanks": [
+    "He wasn't lying. I owe that man an apology and two emeralds.",
+    "It's walking on it. Just walking. *puts a hand flat on the table, as if to check*"
+  ],
+  "standing": 25
+}

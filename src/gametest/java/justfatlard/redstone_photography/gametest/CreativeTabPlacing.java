@@ -19,7 +19,7 @@ public final class CreativeTabPlacing implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, MOD_ID, session -> {
 			CreativePlacing.check(session, MOD_ID)
-				.after(CreativeModeTabs.TOOLS_AND_UTILITIES, Items.SPYGLASS, Main.CAMERA, Main.FILM)
+				.after(CreativeModeTabs.TOOLS_AND_UTILITIES, Items.SPYGLASS, Main.CAMERA, Main.FILM, Main.ALBUM)
 				.after(CreativeModeTabs.REDSTONE_BLOCKS, Items.OBSERVER, Main.CAMERA)
 				.verify();
 		});

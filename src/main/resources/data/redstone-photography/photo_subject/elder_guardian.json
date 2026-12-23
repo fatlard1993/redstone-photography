@@ -1,0 +1,16 @@
+{
+  "shows": {
+    "type": "creature",
+    "entity": "minecraft:elder_guardian"
+  },
+  "hint": "One of three in an ocean monument, deep under the sea.",
+  "ask": [
+    "There's a drowned temple in the oldest book I have, and an eye drawn over the door. It isn't decoration, I think. I think it was a warning. I'd not ask everybody this.",
+    "The fishermen won't row over one part of the sea. They say something looks up. If you're ever down there with your camera, and I'd understand if you weren't."
+  ],
+  "thanks": [
+    "*doesn't pick it up* That's the eye. That's the one in the book. You were in the room with it.",
+    "I'll tell them they were right. They won't thank me. Thank you, though. I mean it."
+  ],
+  "standing": 50
+}
