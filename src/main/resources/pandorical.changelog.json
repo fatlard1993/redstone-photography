@@ -5,6 +5,9 @@
 	],
 	"group": "Building",
 	"versions": {
+		"1.2.1": [
+			"A wandering trader may bring four film, first in his list, for an emerald."
+		],
 		"1.2.0": [
 			"The Photo Album, from a book and a film: a page for each creature worth a photograph, filled as you take and develop your own.",
 			"When a picture is taken you are told what in it counts for the album, or why something in sight didn't. Film and photographs say what they show.",
