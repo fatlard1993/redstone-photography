@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.1
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "redstone-photography:photograph",
+          "modifier": {
+            "type": "redstone-photography:found_photograph"
+          }
+        }
+      ]
+    }
+  ]
+}

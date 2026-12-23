@@ -37,7 +37,7 @@ import java.util.Set;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "redstone-photography";
-	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+	static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static final Identifier CAMERA_ID = Identifier.fromNamespaceAndPath(MOD_ID, "camera");
 	public static final Identifier FILM_ID = Identifier.fromNamespaceAndPath(MOD_ID, "film");
@@ -120,6 +120,8 @@ public class Main implements ModInitializer {
 		Registry.register(BuiltInRegistries.ITEM, EXPOSED_FILM_ID, EXPOSED_FILM);
 		Registry.register(BuiltInRegistries.ITEM, PHOTOGRAPH_ID, PHOTOGRAPH);
 		Registry.register(BuiltInRegistries.ITEM, ALBUM_ID, ALBUM);
+		Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE,
+			Identifier.fromNamespaceAndPath(MOD_ID, "found_photograph"), FoundPhotographFunction.CODEC);
 		Finds.register();
 
 		// The camera and its film beside the spyglass, the other lens a player carries; the camera

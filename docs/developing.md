@@ -16,3 +16,9 @@ When it is done the photograph pops out of the cauldron, and the water drops a l
 Right-click a wall with a photograph. A photograph is two blocks by two, centred on the block you click, and needs a flat wall its full size with open space in front. Hit any part of it to take the whole thing down; as with vanilla paintings, a creative player gets nothing back. If the wall behind it goes, the photograph comes down.
 
 Photographs are drawn on maps, so a print is the picture in the colours a map can show, dithered to keep the shading.
+
+## Photographs by an unknown hand
+
+About one in ten of the gifts a librarian throws a hero of the village comes with a photograph nobody here took. It hangs like any other, and fills no page of an album. There are six of them, printed once in a world however many are given.
+
+A data pack adds its own with a square picture, `.jpg` or `.png`, in `data/<namespace>/found_photographs/`.

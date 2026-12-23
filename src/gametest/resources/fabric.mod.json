@@ -15,7 +15,8 @@
 			"justfatlard.redstone_photography.gametest.InThePicture",
 			"justfatlard.redstone_photography.gametest.LibrarianAsks",
 			"justfatlard.redstone_photography.gametest.TraderCurio",
-			"justfatlard.redstone_photography.gametest.CatBringsFilm"
+			"justfatlard.redstone_photography.gametest.CatBringsFilm",
+			"justfatlard.redstone_photography.gametest.LibrarianGivesPhotograph"
 		]
 	},
 	"depends": {
