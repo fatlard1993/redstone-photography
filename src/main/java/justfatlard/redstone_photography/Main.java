@@ -106,6 +106,11 @@ public class Main implements ModInitializer {
 		// directly, so it must not load without that mod.
 		if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("village-quests-justfatlard")) {
 			justfatlard.redstone_photography.integration.DarkroomLessons.register();
+			try {
+				justfatlard.redstone_photography.integration.PhotoRequests.register();
+			} catch (LinkageError older) {
+				LOGGER.info("This Village Quests is too old to ask for photographs; 1.3.0 or later does");
+			}
 		}
 
 		Registry.register(BuiltInRegistries.BLOCK, CAMERA_ID, CAMERA_BLOCK);

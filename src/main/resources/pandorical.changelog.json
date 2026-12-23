@@ -5,6 +5,14 @@
 	],
 	"group": "Building",
 	"versions": {
+		"1.2.0": [
+			"The Photo Album, from a book and a film: a page for each creature worth a photograph, filled as you take and develop your own.",
+			"When a picture is taken you are told what in it counts for the album, or why something in sight didn't. Film and photographs say what they show.",
+			"A camera set down and fired by redstone counts too, for whoever set it down.",
+			"With Village Quests 1.3.0, a librarian may ask to see a photograph of something out in the world. You keep the photograph.",
+			"Any mod or datapack can add a subject with one file.",
+			"Film and photographs from before still develop and hang, and fill no page."
+		],
 		"1.1.16": [
 			"The minimap marks where each photo was taken, one mark for all the photos taken from the same block.",
 			"With Village Quests, a librarian teaches the camera in four short lessons, among them the darkroom lit only by redstone."

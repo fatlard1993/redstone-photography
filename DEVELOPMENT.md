@@ -11,13 +11,19 @@ For what the mod is and how it plays, see [README.md](README.md).
 | `Roll.java` | The film in a camera, in hand or placed: blank film and the exposures, sixteen spaces shared |
 | `CameraBlock.java` | The camera set down: facing, firing on a rising redstone signal, film in and out by hand |
 | `CameraBlockEntity.java` | A placed camera's roll and owner; asks the nearest capable client to draw from the lens; drops as a camera |
-| `Film.java` | Exposed film as an item: the picture's id and who took it |
+| `Film.java` | Exposed film as an item: the picture's id, who took it and its `Proof` |
+| `Shutter.java` | What is in a picture: every subject near, judged for frame, distance and what stands in the way, and why one that was in sight did not count |
+| `Proof.java` | What the shutter settled, the taker's UUID and the subjects' ids, carried from exposure to print |
+| `Subject.java`, `Subjects.java` | A subject read from `data/*/photo_subject/`, and all of them; the format is [docs/subjects.md](docs/subjects.md) |
+| `Albums.java` | Every player's pages and the requests they are carrying, saved with the world |
+| `AlbumItem.java`, `AlbumScreen.java` | The album in hand, and its pages |
 | `Photos.java` | The picture files in the world folder and the `Shot` beside each, and printing one onto maps: scaled, then dithered into map colours |
 | `Darkroom.java` | Whether a cauldron stands in a darkroom: no sky light, and only safelights reaching it |
 | `Developing.java` | Film floating in a cauldron as it develops, checked every second, and the photograph it becomes |
 | `Prints.java` | Photographs as items and on walls: hanging, fitting, taking down |
 | `PhotographItem.java` | The photograph item, hung on the wall it is used against |
 | `integration/DarkroomLessons.java` | With Village Quests loaded, the librarian's four camera lessons through its `LessonApi`; the last checks for a placed camera near the player holding an exposure |
+| `integration/PhotoRequests.java` | With Village Quests 1.3.0 or later loaded, a librarian asking for a photograph, through `QuestRegistry` |
 | `mixin/ItemFrameAccessor.java` | Setting an item frame fixed, which vanilla only does from saved data |
 | `generate_textures.py` | Draws the item sprites and the mod icon |
 
@@ -28,6 +34,20 @@ The camera asks for a 512 square through `PandoricalApi.capture()`, and the shoo
 The film in a camera is a `Roll` in the camera's custom data, or in a placed camera's block entity: a count of blank film and a list of exposures. Loading in the inventory is `overrideStackedOnOther` and `overrideOtherStackedOnMe`, as a bundle's; the client's stand-in item does not know them, so it predicts a plain swap and the server's correction follows.
 
 A placed camera fires on a rising signal, held in `triggered` as a dispenser holds it. The server cannot draw the world, so it asks the nearest player tracking the camera's chunk whose client takes viewpoint captures (Pandorical 15.22) to draw from just past the lens, through `capture().request(player, side, eye, yRot, xRot)`. That client draws off screen; see Pandorical's DEVELOPMENT.md. The block drops itself with its roll from `preRemoveSideEffects`, so it has no loot table.
+
+## What is in a picture
+
+`Shutter` decides on the server as the capture is asked for, from the server's own eye position and rotation; the client's picture is never looked at. It judges every picture as 70 degrees across. That is exact for a placed camera, which is always drawn at 70. For one from the hand it is a guess: a client's field of view and zoom are never sent, and 70 is the game's default. At a narrower setting something near the edge can count and be just outside the picture; at a wider one it can be in the picture and not count. The server is not told about third person either, so a picture taken from behind or in front of the player is judged from their eyes.
+
+A creature is sampled at 36 points a little inside its bounding box. All of them must be in frame, so one cut off by the edge does not count, unless it is too big to fit from there and the middle of the view lands on it. A third must have nothing solid between them and the camera. And its outline, the box as seen from the camera, must fill a 225th of the picture, which is what sets how far off it may be: 7 blocks for a fox, 14 for an enderman. A subject's `within` takes the place of that. What hides is a block with a visual shape, by its outline: not its collision shape, which makes a fence half a block too high.
+
+A subject counts or is missed; a creature with no point in sight is neither, so the message never gives away what is behind a wall.
+
+The answer is a `Proof` in the item's custom data beside the photo's id, written by film, camera, tray, print and each tile of a hung print, and `subjects` in the photo's `.json`. An item from before has no proof and reads as `Proof.NONE`; a `.json` from before reads with null `subjects`.
+
+## Requests
+
+Village Quests forgets its quests at a stop, so `Albums` holds each request taken on, and `PhotoRequests` puts them back as their player joins (`keptByItsMod` and `QuestRegistry.resume`). A request met is remembered with the photo that met it, and that subject is not asked of that player again.
 
 ## Darkroom
 
@@ -49,7 +69,7 @@ As MC Paint hangs a painting: one invisible, fixed item frame per block, each ho
 
 ## Testing
 
-`src/gametest` takes a picture through a real client, end to end: film clicked onto the camera, the camera clicked, the exposure taken out and the file checked; the camera set down and fired by a redstone block, its picture checked for what is ahead of the lens; a darkroom built and a torch in it caught, the film developed and the print hung. Its last frame, `build/run/clientGameTest/screenshots/photograph-on-wall.png`, is the readme's picture; copy it to `screenshots/` when it changes. Run it under xvfb:
+`src/gametest` takes a picture through a real client, end to end: film clicked onto the camera, the camera clicked, the exposure taken out and the file checked; the camera set down and fired by a redstone block, its picture checked for what is ahead of the lens; a darkroom built and a torch in it caught, the film developed and the print hung. Its last frame, `build/run/clientGameTest/screenshots/photograph-on-wall.png`, is the readme's picture; copy it to `screenshots/` when it changes. `InThePicture` checks what counts as in a picture, and `LibrarianAsks` the subject files, the requests, the album and items saved by older versions. Run it under xvfb:
 
 ```
 xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest

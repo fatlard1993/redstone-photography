@@ -1,0 +1,1 @@
+{ "shows": { "type": "creature", "entity": "minecraft:cow", "when": "night" }, "ask": ["A cow, at night."] }
