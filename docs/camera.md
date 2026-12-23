@@ -23,5 +23,5 @@ A placed camera's picture is drawn by a player's game, since the server can't dr
 ## Recipes
 
 - **Camera**: obsidian, a stone button and a copper ingot along the top; redstone, an amethyst shard and obsidian below.
-- **Film** (4): two paper and an ink sac.
+- **Film** (4): two paper and an ink sac. Four are also among the curios a wandering trader may bring, first in his list, for an emerald.
 - **Photo Album**: a book and a film.
