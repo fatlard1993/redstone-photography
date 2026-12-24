@@ -5,6 +5,11 @@
 	],
 	"group": "Building",
 	"versions": {
+		"1.2.2": [
+			"A cat brings home a film now and then, about one morning gift in twenty.",
+			"A librarian gives a hero of the village a photograph now and then, taken by an unknown hand.",
+			"A right click with a camera in hand always takes the picture, however close the creature, and does nothing else to it."
+		],
 		"1.2.1": [
 			"A wandering trader may bring four film, first in his list, for an emerald."
 		],
