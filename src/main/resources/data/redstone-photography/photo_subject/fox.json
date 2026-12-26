@@ -3,13 +3,13 @@
     "type": "creature",
     "entity": "minecraft:fox"
   },
-  "hint": "Taiga and grove, mostly at night. It runs from anyone who walks up to it.",
+  "hint": "In taigas and groves, mostly at night. It runs away if you walk up to it, so sneak.",
   "ask": [
-    "I've a book on foxes with the picture torn out. Somebody wanted it more than I did. Could you get me another? The picture, not the fox.",
-    "The children draw foxes with six legs. I've told them. They want to see one. If you're ever up in the pines, take your camera."
+    "I'm making a book about animals, and I haven't got a fox yet. Would you take a picture of one for me?",
+    "The children want to know what a fox looks like. Would you take a picture of one for them?"
   ],
   "thanks": [
-    "*counts under their breath* Four legs. Thank you. That settles a long argument.",
-    "Look at its face. It knew you were there the whole time, didn't it."
+    "What a lovely fox! Thank you. This is going in my book.",
+    "You got really close to it! The children will be so happy."
   ]
 }

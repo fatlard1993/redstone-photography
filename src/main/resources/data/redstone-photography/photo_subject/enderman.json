@@ -3,14 +3,14 @@
     "type": "creature",
     "entity": "minecraft:enderman"
   },
-  "hint": "Anywhere dark, and thick in the End. Aim at its feet: it minds being looked in the eye.",
+  "hint": "They come out at night, and there are lots of them in the End. Point your camera at its feet, because it attacks if you look it in the eye.",
   "ask": [
-    "Nobody can tell me what an enderman's face is like. Think about why that is. A camera isn't an eye, though. I don't think it is.",
-    "Something tall took a block of grass from behind the library and stood there holding it. I'd like a picture of one, for the shelf. Don't look at it any longer than you must."
+    "I don't dare look at an enderman, because they get angry if you look them in the eye. Would you take a picture of one for me?",
+    "An enderman took a block from behind my house last night! I'd like a picture of one for my book. Would you take it for me?"
   ],
   "thanks": [
-    "*turns it over, then back* It feels as if it's looking at me. You were quick, I hope.",
-    "So that's what stood there. It looks sorry, doesn't it. I hadn't expected sorry."
+    "Now I can look at one safely! Thank you.",
+    "It's so tall! I hope it didn't chase you."
   ],
   "standing": 10
 }

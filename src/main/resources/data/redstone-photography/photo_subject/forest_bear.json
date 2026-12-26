@@ -7,13 +7,13 @@
       "beets-bears-justfatlard:brown_bear"
     ]
   },
-  "hint": "Black bears in the woods, brown bears in the pines. Honey or a beetroot in hand settles one.",
+  "hint": "Black bears live in forests, and brown bears live in taigas. Hold honey or a beetroot and it won't mind you.",
   "ask": [
-    "Something's been at the hives, and everybody has a different idea of how big it was. I'd like one picture so they'll stop using their arms.",
-    "Every story I read the children has a bear in it, and not one of us has had a proper look at one. Take some honey with you. That's in the stories too."
+    "Something has been eating the honey from our hives, and I think it's a bear. Would you take a picture of a bear for me?",
+    "The children love stories about bears, but they've never seen one. Would you take a picture of a bear for them?"
   ],
   "thanks": [
-    "Smaller than they said. Bigger than I'd like. I'll put it up where they can all see it, if you'll lend it to me some evening.",
-    "*looks at it for a while* It has a kind face. I expect that's how it gets you."
+    "What a big bear! The children will love this. Thank you.",
+    "It looks friendly! But I'll stay away from it anyway. Thank you."
   ]
 }

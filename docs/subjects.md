@@ -17,12 +17,12 @@ Nothing has to be registered, and neither mod has to depend on the other: withou
     "type": "creature",
     "entity": ["beets-bears-justfatlard:black_bear", "beets-bears-justfatlard:brown_bear"]
   },
-  "hint": "Black bears in the woods, brown bears in the pines.",
+  "hint": "Black bears live in forests, and brown bears live in taigas.",
   "ask": [
-    "Something's been at the hives, and everybody has a different idea of how big it was. I'd like one picture so they'll stop using their arms."
+    "Something has been eating the honey from our hives, and I think it's a bear. Would you take a picture of a bear for me?"
   ],
   "thanks": [
-    "Smaller than they said. Bigger than I'd like."
+    "What a big bear! The children will love this. Thank you."
   ],
   "standing": 10
 }

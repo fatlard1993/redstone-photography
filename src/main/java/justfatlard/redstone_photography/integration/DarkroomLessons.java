@@ -73,20 +73,22 @@ public final class DarkroomLessons {
 			lessons(),
 			new LessonApi.Openings(
 				LessonApi.lines(
-					"{former} is gone. They were teaching you pictures, and I'd hate to see good film wasted. ",
-					"You were {former}'s student, for the camera. I'd not have said a word while they were here. Since they aren't: ",
-					"*closes a book* You learned the camera off {former}. I know how far they got you. "),
+					"{former} has died, and I'm sorry. They were teaching you photography, and I can teach you the rest. ",
+					"I know {former} was teaching you photography. I can carry on now that they've died. ",
+					"You were {former}'s student. I'll start from where they stopped. "),
 				LessonApi.lines(
-					"There's another lesson when you want it. Bring your camera.",
-					"*straightening a shelf* The next one's ready. Pictures keep. That's rather the point of them.",
-					"I've the next one for you, whenever you've a moment."),
+					"I've got your next photography lesson ready. Bring your camera, and ask me for work.",
+					"I can teach you something else about your camera. Ask me for work when you're ready.",
+					"There's another photography lesson for you. Ask me for work whenever you like."),
 				LessonApi.lines(
-					"{former} is gone. Their pictures are still on the wall, and nobody knows how they made them.",
-					"You'll have heard about {former}. They were showing you the camera, weren't they."),
+					"{former} has died. They were teaching you photography, weren't they? I can teach you the rest if you ask "
+						+ "me for work.",
+					"I heard about {former}. I know how a camera works too, so ask me for work if you want to finish your "
+						+ "lessons."),
 				LessonApi.lines(
-					"*notices the camera* You've never once lit a torch in a darkroom. Somebody told you.",
-					"Your pictures come out. Most people's are fog the first time. You knew about the redstone.",
-					"{mentor} taught you pictures, didn't they. They always start with the film.")),
+					"You know how to develop film! Somebody taught you well.",
+					"I hear you make your own photographs. I'd love to see them!",
+					"{mentor} taught you photography, didn't they? They're a good teacher.")),
 			new LessonApi.Hooks() {
 				/** A camera, film and a photograph are all the player's to keep. The librarian only looks. */
 				@Override
@@ -102,9 +104,8 @@ public final class DarkroomLessons {
 				@Override
 				public void onGraduate(ServerPlayer player, ServerLevel world, LessonApi.Teacher teacher) {
 					teacher.give(new ItemStack(Main.FILM, 8));
-					teacher.says("Film. Go and take a picture of something worth keeping.");
-					teacher.laterInTheVillage("There is a new picture on a wall in the village. Somebody stops in front of it, "
-						+ "and then stops again on the way back.", 0);
+					teacher.says("Here's some film. Go and take pictures of your favorite things!");
+					teacher.laterInTheVillage("I heard you finished all the photography lessons. Well done!", 0);
 				}
 			}));
 	}
@@ -112,48 +113,50 @@ public final class DarkroomLessons {
 	private static List<LessonApi.Lesson> lessons() {
 		return List.of(
 			new LessonApi.Lesson(
-				"You've seen the cameras. Obsidian, copper, an amethyst shard for the lens. Make one, make some film from paper and "
-					+ "ink, and load it. In your inventory, click the film onto the camera, like putting things in a bundle. "
-					+ "Then show me.",
+				"Would you like to learn photography? You make a camera from obsidian, copper and an amethyst shard, and film "
+					+ "from paper and ink. Then open your bag, pick up the film and click it onto the camera. Show me "
+					+ "the camera when it has film in it.",
 				"show {name} a camera with film in it",
-				"Click film onto the camera, like a bundle. It holds 16.",
-				"*holds it up to the window* Loaded. Left click puts in all the film that fits, right click puts in one. Sixteen at "
-					+ "most, and the pictures you take stay inside, using up room, until you take them out.",
-				"Right-click with it and it takes a picture of what you see, without your hand or your hotbar in the way. One film "
-					+ "each. It won't take one while you've a screen open, so close your bag first.",
+				"Well done! It's ready to use.",
+				"If you left-click film onto the camera, it takes as much as it can hold, and a right-click puts in just one. "
+					+ "It holds 16. The pictures you take stay in the camera and use up that space until you take them "
+					+ "out.",
+				"To take a picture, hold the camera and right-click. Your hand and your hotbar won't be in it. Each picture "
+					+ "uses one film.",
 				Main.CAMERA, LOADED_CAMERA, 6),
 
 			new LessonApi.Lesson(
-				"Now take a picture, and get it out of the camera. Open your inventory and right-click the camera with nothing in "
-					+ "your hand. Bring me what comes out.",
-				"show {name} a piece of exposed film",
-				"Right-click the camera in your bag, empty-handed, to get the film out.",
-				"*reads the label* Exposed film, and your name on it. That's the picture, but you can't see it yet. Nobody can. "
-					+ "It's still only film.",
-				"It has to be developed first. That's the next lesson, and it's the one everybody gets wrong. Keep this safe.",
+				"Now take a picture and get it out of the camera. Open your bag and right-click the camera with nothing on "
+					+ "your cursor. Then show me the film that comes out.",
+				"take a picture, then show {name} the exposed film from your camera",
+				"Well done! That's exposed film.",
+				"Your picture is on that film, but you can't see it yet. It has to be developed first.",
+				"Keep it safe, because you'll need it for the next lesson. I'll show you how to turn it into a photograph.",
 				Main.FILM, EXPOSED_FILM, 6),
 
 			new LessonApi.Lesson(
-				"Here's the secret. Film is developed in a cauldron of water, in a room with no daylight at all, lit only by "
-					+ "redstone. A redstone lamp, or a redstone torch. Not a torch, not a lantern, nothing else. Put the film in the "
-					+ "water, wait, and bring me the photograph.",
-				"develop film in a darkroom lit only by redstone, and show {name} the photograph",
-				"Water cauldron. No daylight. Only redstone light. Ten seconds.",
-				"*smiles at it* There. You did it right first time, which almost nobody does. Ten seconds in the water, and any other "
-					+ "light getting in while it floats fogs it, and it's gone. The redstone light going off does no harm.",
-				"If the room's wrong, the cauldron tells you why and you keep the film. Then hang the picture: right-click a flat wall "
-					+ "and it goes up two blocks by two. Hit it to take it down.",
+				"To develop film, you need a dark room with a cauldron of water in it. No daylight can get in, and the only "
+					+ "light you can use is a redstone torch or a redstone lamp. Drop the film into the water, wait 10 "
+					+ "seconds, and show me the photograph.",
+				"develop film in a cauldron of water, in a dark room lit only by redstone, and show {name} the photograph",
+				"Well done! That's a real photograph.",
+				"If any other light gets in while the film is in the water, the picture is ruined, so shut the door first! It "
+					+ "doesn't matter if the redstone light goes out.",
+				"If something's wrong with the room before you start, the cauldron tells you what it is, and you keep your "
+					+ "film. To hang a photograph up, right-click a wall. It takes up 2 blocks by 2. Hit it to take it "
+					+ "down.",
 				Items.CAULDRON, PHOTOGRAPH, 10),
 
 			new LessonApi.Lesson(
-				"Last one. A camera doesn't need you holding it. Sneak and right-click a block to set it down, here near me, and "
-					+ "put a button right next to it. Press the button. Then come and talk to me.",
-				"set a camera down near {name} and take a picture with redstone",
-				"Sneak-click to set a camera down. Redstone takes the picture.",
-				"*looks at the camera, then the button* There. Every time the power comes on, it takes a picture through its lens. "
-					+ "A pressure plate works. So does a tripwire, if you want to catch whoever walks past.",
-				"Right-click it with film to load it, and with an empty hand to take the pictures out. Break it and it comes back as a "
-					+ "camera with its film inside. Somebody has to be nearby with the place loaded for it to work.",
+				"This is the last lesson. A camera can take pictures by itself. Sneak and right-click a block near me to put "
+					+ "your camera down, and put a button right next to it. Press the button, then come and tell me.",
+				"put a camera down near {name} and take a picture with a button",
+				"Well done! It took a picture by itself.",
+				"The camera takes a picture every time it gets redstone power. You could use a pressure plate or a tripwire, "
+					+ "and get a picture of whoever walks past!",
+				"To put in more film, right-click the camera with it. To take the pictures out, right-click with an empty "
+					+ "hand. If you break the camera, you get it back with the film still inside. It only works while "
+					+ "somebody is close enough for that place to be loaded.",
 				Items.STONE_BUTTON, CAMERA_SET_DOWN, 10));
 	}
 }

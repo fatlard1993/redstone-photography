@@ -10,14 +10,14 @@
       "stone-giants-justfatlard:frost_giant"
     ]
   },
-  "hint": "Asleep in high country as an outcrop with one diamond or emerald showing. It has to be on its feet.",
+  "hint": "High up in the hills. Asleep, it looks like a pile of rock with one diamond or emerald in it. It has to be awake for the picture.",
   "ask": [
-    "The shepherds say there's a hill that isn't there some mornings. I'd like a picture of it. While it's up, I mean. Anybody can take a picture of a hill.",
-    "It's in the old songs that the mountains get up. I'd always taken that for a figure of speech. Now a miner won't go back for his pickaxe."
+    "There are giants made of stone up in the hills! They look like rocks when they're asleep. Would you take a picture of one while it's awake?",
+    "A miner told me the rock he was digging got up and walked away! I think it was a stone giant. Would you take a picture of one while it's standing up?"
   ],
   "thanks": [
-    "*sits down* It got up. The mountain got up.",
-    "Then the songs are just... directions. I'm going to have to read them all again."
+    "The miner was telling the truth! That's amazing. Thank you.",
+    "It's enormous! I'm glad you got away safely."
   ],
   "standing": 25
 }

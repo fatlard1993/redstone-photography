@@ -3,13 +3,13 @@
     "type": "creature",
     "entity": "minecraft:goat"
   },
-  "hint": "High on the mountains, where the snow is.",
+  "hint": "High up on snowy mountains. Don't stand near an edge, because goats push people.",
   "ask": [
-    "They say there are goats up on the peaks that stand where nothing should be able to stand. I don't climb. You do.",
-    "My grandmother said a goat looked at her once from the top of a mountain and she never got over it. I'd like to see what she meant."
+    "I've heard that goats can jump really high, but I've never climbed up to see one. Would you take a picture of a goat for me?",
+    "I'm making a book about animals, and I still need a goat. Would you take a picture of one?"
   ],
   "thanks": [
-    "*holds it at arm's length* No. No, I see what she meant.",
-    "It's standing on nothing. Look. There's nothing there. Well."
+    "There it is, right up on the mountain! Thank you.",
+    "That's a fine goat! I'm glad it didn't push you off."
   ]
 }

@@ -9,14 +9,14 @@
       "baby-ender-dragon-justfatlard:young_adult"
     ]
   },
-  "hint": "Out of a dragon egg warmed twenty minutes by lava. Somebody has to raise it.",
+  "hint": "Keep a dragon egg warm with lava for 20 minutes and it hatches.",
   "ask": [
-    "If there was a dragon, there was an egg. Nobody ever writes down what happened to the egg. I think about that more than I should.",
-    "I've read how it ends for the dragon in every book I own. I'd like to see one at the beginning."
+    "I've read a lot about the Ender Dragon, but nobody has ever shown me a baby one. Would you take a picture of a dragon hatchling for me?",
+    "Did you know that a dragon egg can hatch? I'd love to see what comes out. Would you take a picture of a dragon hatchling?"
   ],
   "thanks": [
-    "*very quietly* It's only little.",
-    "Somebody's looking after it. You can tell. Good. I'm glad it was you who went."
+    "It's so little! Thank you for showing me.",
+    "What a beautiful baby dragon! Please take good care of it."
   ],
   "standing": 50
 }
