@@ -5,6 +5,9 @@
 	],
 	"group": "Building",
 	"versions": {
+		"1.2.4": [
+			"A villager who wants a photograph says plainly what of and where to find it, and the photography lessons say exactly what to do."
+		],
 		"1.2.3": [
 			"A villager who wants a photograph tells you where to find what's in it, and how to make a camera."
 		],
