@@ -5,6 +5,9 @@
 	],
 	"group": "Building",
 	"versions": {
+		"1.2.3": [
+			"A villager who wants a photograph tells you where to find what's in it, and how to make a camera."
+		],
 		"1.2.2": [
 			"A cat brings home a film now and then, about one morning gift in twenty.",
 			"A librarian gives a hero of the village a photograph now and then, taken by an unknown hand.",
