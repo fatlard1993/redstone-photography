@@ -113,7 +113,9 @@ public final class PhotoRequests {
 
 		@Override
 		public String getObjective() {
-			return "Show " + requesterName + " a photograph you took: " + subjectName();
+			Subject subject = Subjects.get(request.subject());
+			String where = subject == null || subject.hint().isEmpty() ? "" : ". " + subject.hint();
+			return "Show " + requesterName + " a photograph you took of this: " + subjectName() + where;
 		}
 
 		@Override
@@ -129,9 +131,12 @@ public final class PhotoRequests {
 		@Override
 		public String getProgressHint(ServerPlayer player) {
 			Albums.Page page = albums.page(playerId, request.subject());
-			if (page == null) return "No picture yet? It'll keep. They generally do.";
-			if (!page.isFilled()) return "You've got it on film? Then it wants a cauldron and a redstone lamp, and I want to see it.";
-			return "You took one, I heard. Bring it here so I can see it.";
+			if (page == null && player.getInventory().countItem(Main.CAMERA) == 0) {
+				return "You'll need a camera! You can make one with two obsidian, two copper ingots, a stone button, an amethyst shard and some redstone.";
+			}
+			if (page == null) return "Haven't you taken it yet? There's no hurry!";
+			if (!page.isFilled()) return "Have you got it on film? Now develop it in a cauldron of water, in a dark room with only redstone light.";
+			return "I heard you took one! Please bring it here, so I can see it.";
 		}
 
 		@Override
@@ -158,10 +163,10 @@ public final class PhotoRequests {
 			if (print == null || !albums.meet(playerId, request.subject(), print.photo())) return;
 			completed = true;
 			Subject subject = Subjects.get(request.subject());
-			String thanks = subject == null || subject.thanks().isEmpty() ? "*looks at it for a long while* Yes. That's it exactly."
+			String thanks = subject == null || subject.thanks().isEmpty() ? "That's a lovely picture! Thank you for showing me."
 				: subject.thanks().get(player.getRandom().nextInt(subject.thanks().size()));
 			VillagerVoice.queueBeats(player, villagerUuid, requesterName, List.of(thanks,
-				"*hands it back* You keep it. Here, a little film. You'll want it."));
+				"You can keep the picture. Here's some more film for your camera!"));
 			player.getInventory().placeItemBackInInventory(new ItemStack(Main.FILM, FILM), Prediction.SERVER_ONLY);
 		}
 

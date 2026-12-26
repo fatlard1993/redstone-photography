@@ -142,16 +142,16 @@ public final class LibrarianAsks implements FabricClientGameTest {
 		Set<String> asked = new TreeSet<>();
 		for (int seed = 0; seed < 400; seed++) asked.add(PhotoRequests.ask(librarian, "Lin", 100, new Random(seed), me).getObjective());
 		check(asked.size() == 7, "a librarian who trusts the player asks for " + asked);
-		check(asked.stream().anyMatch(objective -> objective.endsWith("Pig")), "another mod's subject is never asked for: " + asked);
+		check(asked.stream().anyMatch(objective -> shows(objective, "Pig")), "another mod's subject is never asked for: " + asked);
 		for (int seed = 0; seed < 400; seed++) {
 			String objective = PhotoRequests.ask(librarian, "Lin", 0, new Random(seed), me).getObjective();
-			check(!objective.endsWith("Elder Guardian"), "a stranger was asked to photograph an elder guardian");
+			check(!shows(objective, "Elder Guardian"), "a stranger was asked to photograph an elder guardian");
 		}
 
 		VillagerQuest quest = askFor(player, librarian, "Fox");
 		check(ActiveQuestManager.acceptQuest(player, quest, null), "the request was not taken on");
 		for (int seed = 0; seed < 400; seed++) {
-			check(!PhotoRequests.ask(librarian, "Lin", 100, new Random(seed), me).getObjective().endsWith("Fox"), "a fox was asked for while one is still waited for");
+			check(!shows(PhotoRequests.ask(librarian, "Lin", 100, new Random(seed), me).getObjective(), "Fox"), "a fox was asked for while one is still waited for");
 		}
 		check(!quest.checkCompletion(player), "nothing to show, and it counted");
 		player.getInventory().add(print(player, new Proof(UUID.randomUUID(), List.of(FOX))));
@@ -172,10 +172,10 @@ public final class LibrarianAsks implements FabricClientGameTest {
 		quest.onComplete(player);
 		check(player.getInventory().countItem(Main.FILM) == 2, "the same photograph was paid for twice");
 		PhotoRequests.resume(level.getServer(), player);
-		check(ActiveQuestManager.getActiveQuests(player).stream().noneMatch(left -> left != quest && left.getObjective().endsWith("Fox")),
+		check(ActiveQuestManager.getActiveQuests(player).stream().noneMatch(left -> left != quest && shows(left.getObjective(), "Fox")),
 			"a request already met was put back");
 		for (int seed = 0; seed < 400; seed++) {
-			check(!PhotoRequests.ask(librarian, "Lin", 100, new Random(seed), me).getObjective().endsWith("Fox"), "a fox was asked for a second time");
+			check(!shows(PhotoRequests.ask(librarian, "Lin", 100, new Random(seed), me).getObjective(), "Fox"), "a fox was asked for a second time");
 		}
 		check(albums.requests(me).isEmpty(), "the album still holds " + albums.requests(me));
 		librarian.discard();
@@ -246,10 +246,15 @@ public final class LibrarianAsks implements FabricClientGameTest {
 			screens.openScreenId(player.getUUID()), button, "click", java.util.Map.of()));
 	}
 
+	/** The objective names what is to be in the picture, and may go on to say where to find it. */
+	private static boolean shows(String objective, String name) {
+		return objective.endsWith(": " + name) || objective.contains(": " + name + ". ");
+	}
+
 	private static VillagerQuest askFor(ServerPlayer player, Villager librarian, String name) {
 		for (int seed = 0; seed < 1000; seed++) {
 			VillagerQuest quest = PhotoRequests.ask(librarian, "Lin", 100, new Random(seed), player.getUUID());
-			if (quest != null && quest.getObjective().endsWith(name)) return quest;
+			if (quest != null && shows(quest.getObjective(), name)) return quest;
 		}
 		throw new AssertionError("a " + name + " is never asked for");
 	}
