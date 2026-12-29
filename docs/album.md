@@ -22,4 +22,4 @@ A camera set down and fired by redstone counts too, for whoever set it down. If 
 
 Film and photographs say what they show when you point at them. Ones from before the album was added still develop and hang as they did, but nothing was noted about them, so they fill no page.
 
-Without Pandorical on your client, the album is told to you in chat.
+On a game that cannot show the album's pages, it is told to you in chat.
